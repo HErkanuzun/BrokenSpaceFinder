@@ -21,11 +21,12 @@ Windows'ta bozuk ya da sorunlu bir şeyi bulup onunla yaşamanı sağlayan küç
 | [Broken Disk Resizer](https://github.com/HErkanuzun/BrokenDiskResizer) | Hard diskin bozuk sektörlerini bulur, sadece sağlam kısımları bölümler. |
 | **Broken Space Finder** | Diski neyin doldurduğunu bulur ve güvenle temizler. |
 | [Broken Microphone](https://github.com/HErkanuzun/BrokenMicrophone) | Telefonu ya da tableti bilgisayarın mikrofonu yapar. |
+| [Broken Opener](https://github.com/HErkanuzun/BrokenOpener) | Açılmayan indirmeleri açar, içindeki kurulumu bulur. *(beta)* |
 | [Broken Hub](https://github.com/HErkanuzun/BrokenHub) | Bütün Broken araçlarını tek yerden kurar, günceller ve açar. |
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/HErkanuzun/BrokenSpaceFinder/releases/latest) `BrokenSpaceFinder-1.0-Setup.exe`'yi indir ve çalıştır.
+1. [Son sürümden](https://github.com/HErkanuzun/BrokenSpaceFinder/releases/latest) `BrokenSpaceFinder-1.2-Setup.exe`'yi indir ve çalıştır.
 2. Başlat menüsünden **Broken Space Finder**'ı aç. Normal kullanıcı olarak açılır; yönetici izni sadece gerektiğinde, uygulamanın içinden istenir.
 
 Kurulum istemiyorsan `Portable.zip`'i aç, içindeki exe'yi çalıştır.
@@ -97,7 +98,7 @@ Ayarlar `%AppData%\BrokenSpaceFinder` klasöründe tutulur.
 
 > ⚠️ Things deleted permanently can't be restored. The app refuses to delete Windows and installed programs' folders and asks for confirmation for anything that isn't safe. Still, before deleting something you're not sure about, right-click and use **Show in Explorer** to look inside.
 
-**Install:** download `BrokenSpaceFinder-1.0-Setup.exe` from the [latest release](https://github.com/HErkanuzun/BrokenSpaceFinder/releases/latest) (or use the portable ZIP). The app runs as a normal user and asks for administrator rights only when needed.
+**Install:** download `BrokenSpaceFinder-1.2-Setup.exe` from the [latest release](https://github.com/HErkanuzun/BrokenSpaceFinder/releases/latest) (or use the portable ZIP). The app runs as a normal user and asks for administrator rights only when needed.
 
 **Use:** pick the drive, then one of the four tabs (**Ctrl+1…4**):
 
@@ -110,7 +111,7 @@ Ayarlar `%AppData%\BrokenSpaceFinder` klasöründe tutulur.
 
 **Build:** `build.bat` builds the exe with the .NET Framework compiler that ships with Windows. `paketle.bat` also builds the installer, portable ZIP and checksums.
 
-**The Broken family:** [Broken Screen Resizer](https://github.com/HErkanuzun/BrokenScreenResizer) (keeps a monitor's broken area out of use) · [Broken Disk Resizer](https://github.com/HErkanuzun/BrokenDiskResizer) (keeps a disk's bad sectors out of use) · **Broken Space Finder** · [Broken Microphone](https://github.com/HErkanuzun/BrokenMicrophone) (turns a phone or tablet into the computer's microphone) · [Broken Hub](https://github.com/HErkanuzun/BrokenHub) (installs, updates and opens all the Broken tools from one place).
+**The Broken family:** [Broken Screen Resizer](https://github.com/HErkanuzun/BrokenScreenResizer) (keeps a monitor's broken area out of use) · [Broken Disk Resizer](https://github.com/HErkanuzun/BrokenDiskResizer) (keeps a disk's bad sectors out of use) · **Broken Space Finder** · [Broken Microphone](https://github.com/HErkanuzun/BrokenMicrophone) (turns a phone or tablet into the computer's microphone) · [Broken Opener](https://github.com/HErkanuzun/BrokenOpener) (opens downloads Windows can't, beta) · [Broken Hub](https://github.com/HErkanuzun/BrokenHub) (installs, updates and opens all the Broken tools from one place).
 
 ![Broken Space Finder](docs/images/screenshot-en.png)
 

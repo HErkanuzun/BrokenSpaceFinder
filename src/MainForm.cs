@@ -14,7 +14,8 @@ namespace BrokenSpaceFinder
     {
         readonly TitleBar titleBar = new TitleBar();
         readonly AppHeader header = new AppHeader();
-        protected override void WndProc(ref Message m) { if (!Frame.Handle(this, ref m, titleBar.Height + header.Height)) base.WndProc(ref m); }
+        protected override void WndProc(ref Message m) { if (!Frame.Handle(this, ref m, (TopLevel ? titleBar.Height : 0) + header.Height)) base.WndProc(ref m); }
+        protected override void SetBoundsCore(int x, int y, int w, int h, BoundsSpecified s) { base.SetBoundsCore(x, y, w, Frame.FixHeight(this, w, h), s); }
         protected override void OnActivated(EventArgs e) { base.OnActivated(e); titleBar.Invalidate(); }
         public void PaintSurface(Graphics g, Rectangle r) { Glass.Backdrop(g, ClientSize, Point.Empty, r); }
         protected override void OnPaintBackground(PaintEventArgs e) { PaintSurface(e.Graphics, e.ClipRectangle); }
@@ -92,6 +93,7 @@ namespace BrokenSpaceFinder
             Controls.Add(header);
             titleBar.ShowTitle = false;
             titleBar.Dock = DockStyle.Top;
+            titleBar.Visible = !Plugin.Hosted;
             Controls.Add(titleBar);
 
             BuildUi();
@@ -167,8 +169,19 @@ namespace BrokenSpaceFinder
             Close();
         }
 
+        // ------------------------------------------------------------------ Broken Hub'ın içinde (Plugin.cs)
+        public void HostActivated() { }
+
+        public void HostLang(string code)
+        {
+            if (L.Lang == code || scanner != null || cleanBusy || dataBusy || appBusy || calcBusy) return;
+            L.Set(code);
+            RebuildUi();
+        }
+
         public void BringToFront2()
         {
+            if (!TopLevel) { Plugin.ShowPage(); return; }
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
             Show();
             Activate();
@@ -177,6 +190,7 @@ namespace BrokenSpaceFinder
 
         void InitialSize()
         {
+            if (Plugin.Hosted) return;
             var wa = Screen.FromPoint(Cursor.Position).WorkingArea;
             var frame = SizeFromClientSize(Size.Empty);
             MinimumSize = SizeFromClientSize(new Size(P(780), P(660)));
@@ -203,6 +217,7 @@ namespace BrokenSpaceFinder
 
         void SavePlacement()
         {
+            if (!TopLevel) return;
             var r = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
             cfg.Window = r.X + "," + r.Y + "," + r.Width + "," + r.Height + "," + (WindowState == FormWindowState.Maximized ? "1" : "0");
             cfg.Save();
@@ -450,6 +465,7 @@ namespace BrokenSpaceFinder
             logo.Visible = lblTitle.Visible = lblSub.Visible = false;
             header.ClearActions();
             header.AddAction(btnAbout, P(90));
+            if (Plugin.Hosted) segLang.Visible = false;      // Hub'ın içinde dili Hub belirler
             header.AddAction(segLang, P(96));
             header.AddAction(btnAdmin, P(190));
             header.Invalidate();
@@ -553,7 +569,7 @@ namespace BrokenSpaceFinder
                     (int)(DateTime.Now - scanStart).TotalSeconds, scanner.Current);
                 if (mapInfo.Height != mapInfo.Measure(mapInfo.Width)) DoLayout();
                 mapInfo.Invalidate();
-                WinShell.Progress(Handle, 0, WinShell.Indeterminate);
+                WinShell.Progress(Plugin.Window(this), 0, WinShell.Indeterminate);
             }
             if (dataBusy && dataInfo.Text != dataProgress)
             {
@@ -617,7 +633,7 @@ namespace BrokenSpaceFinder
             if (cleanBusy) return;
             try
             {
-                var psi = new ProcessStartInfo(Application.ExecutablePath, "--elevated");
+                var psi = new ProcessStartInfo(Plugin.Exe, "--elevated");
                 psi.UseShellExecute = true;
                 psi.Verb = "runas";
                 Process.Start(psi);
@@ -684,9 +700,9 @@ namespace BrokenSpaceFinder
         {
             scanner = null;
             WinShell.KeepAwake(false);
-            WinShell.Progress(Handle, 0, WinShell.NoProgress);
+            WinShell.Progress(Plugin.Window(this), 0, WinShell.NoProgress);
             if (ExitRequested) return;
-            if (Form.ActiveForm != this) WinShell.Flash(Handle);
+            if (Form.ActiveForm != TopLevelControl) WinShell.Flash(Plugin.Window(this));
             btnScan.Enabled = true;
             btnScan.Kind = BtnKind.Primary;
             btnScan.Text = L.T("Yeniden tara", "Scan again");
@@ -1170,7 +1186,7 @@ namespace BrokenSpaceFinder
             cleanInfo.Kind = StatusKind.Active;
             cleanInfo.Text = L.T("Temizleniyor… Kullanımda olan dosyalar atlanıyor.", "Cleaning… Files in use are skipped.");
             DoLayout();
-            WinShell.Progress(Handle, 0, WinShell.Indeterminate);
+            WinShell.Progress(Plugin.Window(this), 0, WinShell.Indeterminate);
             var t = new Thread(delegate ()
             {
                 var report = new StringBuilder();
@@ -1203,7 +1219,7 @@ namespace BrokenSpaceFinder
                     BeginInvoke((MethodInvoker)delegate
                     {
                         cleanBusy = false;
-                        WinShell.Progress(Handle, 0, WinShell.NoProgress);
+                        WinShell.Progress(Plugin.Window(this), 0, WinShell.NoProgress);
                         RefreshDrives();
                         if (root != null)
                         {

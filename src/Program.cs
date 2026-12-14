@@ -6,10 +6,10 @@ namespace BrokenSpaceFinder
 {
     static class Program
     {
-        const string MutexName = "BrokenSpaceFinder_SingleInstance";
-        const string ShowEvent = "BrokenSpaceFinder_Show", ExitEvent = "BrokenSpaceFinder_Exit";
+        internal const string MutexName = "BrokenSpaceFinder_SingleInstance";
+        internal const string ShowEvent = "BrokenSpaceFinder_Show", ExitEvent = "BrokenSpaceFinder_Exit";
 
-        static bool Signal(string name)
+        internal static bool Signal(string name)
         {
             try { using (var e = EventWaitHandle.OpenExisting(name)) return e.Set(); }
             catch { return false; }

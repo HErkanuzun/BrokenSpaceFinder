@@ -2,6 +2,14 @@
 
 All notable changes to Broken Space Finder. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2] - Unreleased
+
+### Added
+- Opens inside Broken Hub 1.4 as a page of its window. It still works on its own as before; "Run as administrator" reopens it in its own window.
+
+### Fixed
+- The window got 31 pixels taller every time it was minimized or maximized and restored.
+
 ## [1.1] - 2026-11-06
 
 ### Changed
