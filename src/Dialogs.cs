@@ -20,6 +20,7 @@ namespace BrokenSpaceFinder
         public ConfirmDialog(string title, string body, string word, string okText, bool danger)
         {
             Text = AppInfo.Name;
+            Icon = Theme.AppIcon(32);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
             ShowInTaskbar = false;
